@@ -1,6 +1,9 @@
 body {
     margin: 0;
-    background-image: url(img/dollars.jpg);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #e8ece9;
+    background-color: #0a0f0c;
+    background-image: linear-gradient(#0a0f0c8c, #0a0f0c8c), url(img/dollars.jpg);
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-position: center center;
@@ -10,228 +13,224 @@ body {
     flex-direction: column;
 }
 
+/* Header */
 header {
-    background-color: #1d1c1c;
-    padding: 10px;
+    background-color: #111613;
+    padding: 18px 10px;
     text-align: center;
-    box-shadow: 0px 3px 10px black;
+    border-bottom: 3px solid #3fae5a;
+    box-shadow: 0px 3px 15px black;
 }
 #title {
-    margin: 0 auto;
-    padding: 10px;
-    color: #1d1d1d;
-    background-color: #f1efe9;
-    border-radius: 100px;
-    display: inline-block;
-    font-size: 38px;
+    margin: 0;
+    color: #f1efe9;
+    font-size: 42px;
 }
 
+/* Layout */
 #middle {
     margin: 0 auto;
-    padding-top: 1px;
-    padding-bottom: 1px;
+    padding: 40px 10px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 30px;
-    align-items: flex-start;
 }
 main article {
-    background-color: #393636;
-    border-radius: 4px;
+    background-color: #1b211d;
+    border: 1px solid #2c362f;
+    border-radius: 12px;
+    box-shadow: 0px 8px 25px black;
     max-width: 425px;
-    max-height: fit-content;
     width: 30%;
     display: flex;
-    flex-wrap: wrap;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
     padding-bottom: 20px;
-    margin-top: 60px;
-    margin-bottom: 60px;
+}
+.article {
+    min-height: 600px;
+    max-height: 660px;
+}
+
+/* Panel titles */
+.wealthTitle, #wealthTitleMain {
+    margin: 20px 10px;
+    color: #9fb3a5;
+    font-size: 22px;
+}
+
+/* Money counter */
+#counter {
+    margin: 0;
+    margin-bottom: 30px;
+    width: 80%;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    background-color: #0f1411;
+    border: 1px solid #2c362f;
+    border-radius: 10px;
+    color: #f5c542;
+    font-size: 40px;
+}
+
+/* $ button */
+#dollar {
+    width: 320px;
+    height: 320px;
+    margin: auto;
+    margin-bottom: 80px;
+    padding: 0;
+    border: 8px solid #2e8b47;
+    border-radius: 200px;
+    background-color: #3fae5a;
+    color: #f1efe9;
+    font-size: 170px;
+    box-shadow: 0px 10px 0px #1f5c30;
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+}
+#dollar:hover {
+    background-color: #4cc068;
+}
+#dollar:active {
+    transform: translateY(6px);
+    box-shadow: 0px 4px 0px #1f5c30;
+}
+
+/* Scroll areas */
+#currentJobContainer, #scrollUpgrades {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 15px;
+    overflow-y: auto;
+    scrollbar-color: #3fae5a #1b211d;
+}
+#currentJobContainer {
+    height: 550px;
 }
 #scrollUpgrades {
     max-height: 550px;
-    overflow-y: auto;
-    scrollbar-color: #393636 #1d1c1c;
-    border-top: 2px solid black;
-    border-bottom: 2px solid black;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    box-sizing: border-box;
-}
-#counter {
-    background-color: #dedcd8;
-    font-size: 30px;
-    border-radius: 4px;
-    max-width: 200px;
-    width: 100%;
-    margin-top: 10px;
-    max-width: 250px;
-    display: flex;
-    justify-content: center;
-}
-article h2 {
-    margin: 0;
-}
-#dollar {
-    font-size: 350px;
-    background-color: rgba(0, 0, 0, 0);
-    background-color: #a3a39c;
-    border: none;
-    border-radius: 100px;
-    padding: 0px;
-    padding-left: 40px;
-    padding-right: 40px;
-    padding-top: 0px;
-    padding-bottom: 0px;
-    margin: auto;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-#dollar:hover {
-    transform: translateY(-2px);
-    box-shadow: 0px 10px 10px -3px black;
-}
-#dollar:active {
-    transform: scale(1.05)
 }
 
-.article {
-    display: flex;
-    flex-direction: column;
-    max-height: 660px;
-    min-height: 600px;
-    box-shadow: 0px 0px 10px 1px black;
-}
-#currentJobContainer {
-    width: 100%;
-    box-sizing: border-box;
-    height: 550px;
-    overflow-y: auto;
-    scrollbar-color: #333333 #393636;
-    border-top: 2px solid black;
-    border-bottom: 2px solid black;
-    padding-top: 10px;
-    padding-bottom: 10px;
-}
-.wealthTitle, #wealthTitleMain {
-    margin: 10px;
-    background-color: #f1efe9;
-    border-radius: 3px;
-    padding-left: 5px;
-    padding-right: 5px;
-}
-#wealthTitleMain {
-    margin-top: 20px;
-}
+/* Cards */
 .upgradeContainer {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
 }
 .upgradeCard {
-    background-color: #1d1d1d;
-    border-radius: 4px;
+    background-color: #252d27;
+    border: 1px solid #323d35;
+    border-radius: 10px;
+    padding: 10px;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s;
+}
+.upgradeCard:hover {
+    transform: translateY(-3px);
 }
 div img {
     width: 150px;
-    box-sizing: border-box;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    margin-bottom: 10px;
-    margin-top: 10px;
-    border-radius: 4px;
+    border-radius: 8px;
+    margin-bottom: 8px;
 }
 .upgradeTitle, .upgradeEffect {
-    margin: 0 10px;
-    background-color: #f1efe9;
+    width: 150px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    text-align: center;
 }
 .upgradeTitle {
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
-    Width: 150px;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
+    color: #f1efe9;
+    font-size: 16px;
 }
-.upgradeEffect , #jobEarnings{
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-    padding-bottom: 2px;
-    Width: 150px;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
+.upgradeEffect {
+    color: #f5c542;
+    font-size: 15px;
 }
+
+/* The "$/Click" labels */
 #currentClickNum, #newJobClickNum {
+    width: 150px;
     margin: 0 auto;
+    margin-top: 8px;
+    padding: 4px 0;
     border: none;
+    border-radius: 20px;
+    background-color: #0f1411;
+    color: #9fb3a5;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Buy buttons */
+.upgrades, .upgradesInvis {
+    width: 150px;
+    margin: 0 auto;
     margin-top: 10px;
-    background-color: #f1efe9;
-    border-radius: 4px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    Width: 150px;
-    box-sizing: border-box;
+    padding: 8px 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 .upgrades {
-    margin: 10px auto;
-    background-color: #053d6e;
-    color: #d7dad7;
-    border: none;
-    border-radius: 4px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    Width: 150px;
-    box-sizing: border-box;
-    position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.upgradesInvis {
-    margin: 10px auto;
-    background-color: #85BB65;
-    border-radius: 4px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    Width: 150px;
-    box-sizing: border-box;
-    visibility: hidden;
+    background-color: #3fae5a;
+    color: #0f1411;
+    transition: background-color 0.2s, transform 0.1s;
 }
 .upgrades:hover {
-    transform: translateY(-0.5px);
-    box-shadow: 0px 4px 10px -5px black;
+    background-color: #4cc068;
+}
+.upgrades:active {
+    transform: scale(0.96);
+}
+.upgradesInvis {
+    visibility: hidden;
 }
 
+/* Footer */
 footer {
-    background-color: #1d1c1c;
-    box-shadow: 0px -3px 10px black;
+    background-color: #111613;
     text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 10px;
     margin-top: auto;
+    border-top: 3px solid #3fae5a;
 }
 footer p {
-    color: #1d1d1d;
-    background-color: #f1efe9;
-    border-radius: 8px;
-    width: fit-content;
-    padding: 5px 10px;
+    margin: 5px;
+    color: #9fb3a5;
 }
 
+/* Smaller screens */
+@media (max-width: 1100px) {
+    main article {
+        width: 45%;
+    }
+}
 @media (max-width: 700px) {
     main article {
-        width: 90%;
+        width: 95%;
     }
-
-    #mainArticle {
-        margin-top: 40px;
+    .article {
+        min-height: 0;
+    }
+    #currentJobContainer {
+        height: 400px;
+    }
+    #dollar {
+        width: 200px;
+        height: 200px;
+        font-size: 130px;
+        margin-bottom: 20px;
+    }
+    #title {
+        font-size: 30px;
     }
 }
