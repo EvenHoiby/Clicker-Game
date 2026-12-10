@@ -155,18 +155,16 @@ div img {
     color: #f5c542;
     font-size: 15px;
 }
-
-/* The "$/Click" labels */
-#currentClickNum, #newJobClickNum {
+.jobLabel {
     width: 150px;
     margin: 0 auto;
     margin-top: 8px;
     padding: 4px 0;
-    border: none;
     border-radius: 20px;
     background-color: #0f1411;
     color: #9fb3a5;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    font-size: 14px;
 }
 
 /* Buy buttons */
