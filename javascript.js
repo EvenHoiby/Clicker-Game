@@ -8,6 +8,7 @@ let dollarAmount = 0;
 let upgradeAmount = 0;
 
 //Job upgrade
+const nextJob = document.getElementById('nextJob');
 const jobTitle = document.getElementById('jobTitle');
 const newJobClickNum = document.getElementById('newJobClickNum');
 const jobUpgradeImg = document.getElementById('jobUpgradeImg');
@@ -48,8 +49,7 @@ const jobs = [
     {
         name: 'CEO',
         img: 'img/CEO.jpg',
-        pay: 3125,
-        lastImg: 'img/thumbsUp.jpg'
+        pay: 3125
     }
 ];
 
@@ -85,10 +85,7 @@ function clickDoubler(price) {
             newJobClickNum.innerText = next.pay.toLocaleString('en-US') + '$/Click';
         }
         else {
-            jobTitle.innerText = 'MAX JOB';
-            jobUpgradeImg.src = current.lastImg;
-            newJobClickNum.innerText = 'MAX';
-            job.innerText = 'MAX JOB';
+            nextJob.remove();
         }
 
         currentClickNum.innerText = current.pay.toLocaleString('en-US') + '$/Click';
