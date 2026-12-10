@@ -21,7 +21,7 @@ let jobPay = 1;
 let currentJobIndex = 0;
 const jobs = [
     {
-        name: 'Begger',
+        name: 'Beggar',
         img: 'img/begger.jpg',
         pay: 1
     },
