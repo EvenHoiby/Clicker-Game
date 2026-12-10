@@ -15,7 +15,7 @@ const jobImg = document.getElementById('jobImg');
 const currentJob = document.getElementById('currentJob');
 const currentClickNum = document.getElementById('currentClickNum');
 let jobPrice = 50;
-let jobPay = 1;
+let jobPay = 500000;
 
 // Array with all jobs
 let currentJobIndex = 0;
@@ -73,8 +73,8 @@ function clickDoubler(price) {
         jobPay = current.pay;
         jobPrice = jobPrice * 10;
 
-        counter.innerText = dollarAmount + '$';
-        job.innerText = 'Cost: ' + jobPrice + '$';
+        formatMoney();
+        job.innerText = 'Cost: ' + jobPrice.toLocaleString('en-US') + '$';
 
         currentJob.innerText = current.name;
         jobImg.src = current.img;
@@ -82,7 +82,7 @@ function clickDoubler(price) {
         if(next) {
             jobTitle.innerText = next.name;
             jobUpgradeImg.src = next.img;
-            newJobClickNum.innerText = next.pay + '$/Click';
+            newJobClickNum.innerText = next.pay.toLocaleString('en-US') + '$/Click';
         }
         else {
             jobTitle.innerText = 'MAX JOB';
@@ -91,7 +91,7 @@ function clickDoubler(price) {
             job.innerText = 'MAX JOB';
         }
 
-        currentClickNum.innerText = current.pay + '$/Click';
+        currentClickNum.innerText = current.pay.toLocaleString('en-US') + '$/Click';
     }
 }
 
@@ -102,7 +102,7 @@ button.addEventListener('click', () => {
 
 function mainButtonClick(clickAmount) {
     dollarAmount = dollarAmount + clickAmount;
-    counter.innerText = dollarAmount + '$';
+    formatMoney();
 }
 
 //Upgrade variables
@@ -150,7 +150,7 @@ const upg8Cost = 6250000;
 function upgrade(hasUpg, buttonText, upgCost, upgInc) {
 if(dollarAmount >= upgCost && !hasUpg) {
     dollarAmount = dollarAmount - upgCost;
-    counter.innerText = dollarAmount + '$';
+    formatMoney();
     upgradeAmount = upgradeAmount + upgInc;
     hasUpg = true;
 }
@@ -164,8 +164,17 @@ return hasUpg;
 
 setInterval(() => {
     dollarAmount = dollarAmount + upgradeAmount;
-    counter.innerText = dollarAmount + '$';
+    formatMoney();
 }, 1000);
+
+function formatMoney(){
+    if(dollarAmount < 1000000){
+        counter.innerText = dollarAmount.toLocaleString('en-US') + '$';
+    } 
+    else {
+        counter.innerText = (dollarAmount / 1000000).toFixed(2) + 'M$';
+    }
+}
 
 //Upgrade buttons
 upg1.addEventListener('click', () => {hasUpg1 = upgrade(hasUpg1, upg1, upg1Cost, upg1Inc)});
