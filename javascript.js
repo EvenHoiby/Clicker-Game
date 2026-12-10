@@ -171,8 +171,14 @@ function formatMoney(){
     if(dollarAmount < 1000000){
         counter.innerText = dollarAmount.toLocaleString('en-US') + '$';
     } 
-    else {
+    else if(dollarAmount >= 1000000 && dollarAmount < 1000000000) {
         counter.innerText = (dollarAmount / 1000000).toFixed(2) + 'M$';
+    }
+    else if(dollarAmount >= 1000000000 && dollarAmount < 1000000000000) {
+        counter.innerText = (dollarAmount / 1000000000).toFixed(2) + 'B$';
+    }
+    else {
+        counter.innerText = "999.99B$";
     }
 }
 
