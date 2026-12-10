@@ -15,7 +15,7 @@ const jobImg = document.getElementById('jobImg');
 const currentJob = document.getElementById('currentJob');
 const currentClickNum = document.getElementById('currentClickNum');
 let jobPrice = 50;
-let jobPay = 500000;
+let jobPay = 1;
 
 // Array with all jobs
 let currentJobIndex = 0;
