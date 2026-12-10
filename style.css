@@ -131,7 +131,7 @@ main article {
     transition: transform 0.2s;
 }
 .upgradeCard:hover {
-    transform: translateY(-3px);
+    transform: translateY(-1px);
 }
 div img {
     width: 150px;
